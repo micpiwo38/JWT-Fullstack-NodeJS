@@ -1,0 +1,25 @@
+{
+  "users": [
+    {
+      "id": "2d34b1c0-4cff-4d55-8a16-65deecbb3395",
+      "email": "mic@gmail.com",
+      "password_hash": "$2b$10$BRFrjj3hC3q/yByTKc7V/.tJM8DJX3mYzAabjmEaIfHvit/NFImFS",
+      "role": "user",
+      "createdAt": "2026-12-02T13:38:41.055Z"
+    },
+    {
+      "id": "ae72ab54-b3c0-4580-9622-2c783d597c78",
+      "email": "admin@admin.com",
+      "password_hash": "$2b$10$kS6y.S2/wGdWyFjKG2S0vOEApwUjJaTMY7L5LkMT2PeBYGLiH.F0S",
+      "role": "user",
+      "createdAt": "2026-12-02T14:07:30.517Z"
+    },
+    {
+      "id": "76104d53-4837-4c51-98bc-18df1bac5340",
+      "email": "test@test.fr",
+      "password_hash": "$2b$10$DetIoI95WlOhJTI8yh05aedP.4HJ1T9KMSOda6TdQ6QSf0Ov1pN.K",
+      "role": "user",
+      "createdAt": "2026-12-03T11:27:46.962Z"
+    }
+  ]
+}

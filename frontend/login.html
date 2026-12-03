@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/bootstrap.css"/>
+    <link rel="stylesheet" href="css/styles.css" />
+    <title>JS - Connexion -</title>
+</head>
+<body>
+<header class="bg-dark p-2">
+    <nav class="d-flex justify-content-between align-items-center p-1">
+        <a href="/index.html" class="d-flex align-items-center btn btn-secondary">Accueil</a>
+        <div id="nav-auth" class="d-flex align-items-center"></div>
+    </nav>
+</header>
+<section class="container w-50 mt-5">
+    <h1 class="text-warning">Connexion</h1>
+    <form id="login-form">
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" class="form-control" id="email" name="email" aria-describedby="emailHelp" placeholder="Votre email" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Mot de passe</label>
+            <input type="password" class="form-control" id="password" name="password" placeholder="Votre mot de passe" required>
+        </div>
+        <button type="submit" class="btn btn-secondary mt-3">Se connecter</button>
+        <p id="message" class="text-danger"></p>
+    </form>
+</section>
+
+<script type="module">
+    import {init_navbar, set_token} from "/js/auth.js";
+    init_navbar();
+    const form = document.getElementById('login-form');
+    const message = document.getElementById('message');
+    //Soumission du formulaire
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        message.textContent = "";
+
+        const form_data = new FormData(form); //Récupération des données du formulaire
+        //Stock des données du formulaire dans le corps de la requête = objet body
+        const body = {
+            email: form_data.get('email'),
+            password: form_data.get('password')
+        };
+        try {
+            //Si ca match => on redirige vers profile
+            const res = await fetch("/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(body)
+            });
+            const data = await res.json();
+            if(!res.ok){
+                message.textContent = data.error || data.message || "Connexion refusée !";
+                return;
+            }
+            //Sinon on mutte le token
+            set_token(data.token);
+            //On redirige vers profile
+            window.location.href = "/index.html";
+        }catch (error){
+            message.textContent = "Une erreur est survenue sur le réseau !";
+        }
+    })
+</script>
+</body>
+</html>
